@@ -16,21 +16,21 @@ export const SIGNATURE = "— Seni çok seven biri 💜";
 export const INTRO_LOVE: string[] = [
   "Bu oyunu senin için yaptım. 💜",
   "Çünkü sen bir şeye emek verince dünyanın en güzel halini alıyorsun.",
-  "Matematikten korkmana hiç gerek yok — sıfırdan, birlikte, adım adım gideceğiz.",
-  "Yanında ben varım, bir de Pamuk. 🐱",
+  "Matematikten korkmana hiç gerek yok sıfırdan, birlikte, adım adım gideceğiz.",
+  "Yanında ben varım, bir de Leydi. 🐱",
   "Seni seviyorum. İyi ki varsın.",
 ];
 
 /** Küçük sürpriz notlar — ödül ekranlarında rastgele biri gösterilir */
 export const LOVE_NOTES: string[] = [
-  "Bugün de bir adım attın. Seninle gurur duyuyorum. 💜",
-  "Sen çalışırken dünyanın en tatlı hali oluyorsun, haberin olsun.",
+  "Memur olmaya bir adım daha",
+  "Cok tatlısın.",
   "Zorlandığın anlar da yolculuğun parçası. Hep yanındayım.",
-  "Bu soruları çözen kız, her şeyi başarır. Ben biliyorum.",
-  "Mola verdiğinde bir çay iç, hak ettin. ☕💜",
-  "Unutma: yavaş ilerlemek de ilerlemektir.",
+  "Seninle gurur duyuyorum",
+  "Sana aşığım 💜",
+  "Dudaklarını öpecegim günü sabırsızlıkla bekliyrum",
   "Senin aklına da kalbine de hayranım.",
-  "Bu ekranı gördüysen, sana bir sarılma borcum var. 🤗",
+  "Bu ekranı gördüysen, you owe me a bj . 🤗",
 ];
 
 /** Rastgele bir not seçer */
