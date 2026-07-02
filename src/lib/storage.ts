@@ -4,36 +4,52 @@
  * Tüm oyun ilerlemesi tarayıcıda saklanır; sunucu ya da giriş gerekmez.
  */
 
-export interface TopicStat {
+export interface TopicProgress {
   correct: number;
   wrong: number;
+  /** Ders okundu mu? */
+  lessonDone: boolean;
+  /** Bu konuda tamamlanan quiz sayısı */
+  quizzesDone: number;
+  /** En iyi doğruluk oranı (0-1) */
+  bestAccuracy: number;
 }
 
-export interface WrongEntry {
+/** Aralıklı tekrar (spaced repetition) kaydı */
+export interface ReviewEntry {
   questionId: string;
-  /** Oyuncunun seçtiği yanlış şık */
+  /** Oyuncunun en son seçtiği yanlış şık */
   chosenIndex: number;
-  /** YYYY-MM-DD */
-  date: string;
+  /** İlk eklendiği gün (YYYY-MM-DD) */
+  addedDate: string;
+  /** Bir sonraki tekrar günü (YYYY-MM-DD) */
+  due: string;
+  /** Mevcut tekrar aralığı (gün) — doğru bilindikçe 2 katına çıkar */
+  intervalDays: number;
 }
+
+export type Confidence = "yeni" | "biraz" | "iyi";
 
 export interface Progress {
+  onboarded: boolean;
+  name: string;
+  confidence: Confidence | null;
   xp: number;
   score: number;
   bestCombo: number;
   totalCorrect: number;
   totalWrong: number;
-  /** konu id -> istatistik */
-  topicStats: Record<string, TopicStat>;
-  wrongBook: WrongEntry[];
+  /** konu id → ilerleme */
+  topics: Record<string, TopicProgress>;
+  /** yanlışların aralıklı tekrar kutusu */
+  review: ReviewEntry[];
   daily: {
-    /** Günlük görevin en son tamamlandığı gün (YYYY-MM-DD) */
     lastCompletedDate: string | null;
     streak: number;
   };
 }
 
-const STORAGE_KEY = "kpss-kedili-macera-v1";
+const STORAGE_KEY = "kpss-kedili-macera-v2";
 
 export const XP_PER_LEVEL = 100;
 
@@ -46,15 +62,22 @@ export function xpIntoLevel(xp: number): number {
   return xp % XP_PER_LEVEL;
 }
 
+export function emptyTopicProgress(): TopicProgress {
+  return { correct: 0, wrong: 0, lessonDone: false, quizzesDone: 0, bestAccuracy: 0 };
+}
+
 export function defaultProgress(): Progress {
   return {
+    onboarded: false,
+    name: "",
+    confidence: null,
     xp: 0,
     score: 0,
     bestCombo: 0,
     totalCorrect: 0,
     totalWrong: 0,
-    topicStats: {},
-    wrongBook: [],
+    topics: {},
+    review: [],
     daily: { lastCompletedDate: null, streak: 0 },
   };
 }
@@ -65,7 +88,11 @@ export function loadProgress(): Progress {
     if (!raw) return defaultProgress();
     const parsed = JSON.parse(raw) as Partial<Progress>;
     // Eski kayıtlarla uyumluluk için varsayılanlarla birleştir
-    return { ...defaultProgress(), ...parsed, daily: { ...defaultProgress().daily, ...parsed.daily } };
+    return {
+      ...defaultProgress(),
+      ...parsed,
+      daily: { ...defaultProgress().daily, ...parsed.daily },
+    };
   } catch {
     return defaultProgress();
   }
@@ -87,16 +114,24 @@ export function resetProgress(): Progress {
 
 /** Bugünün tarihi YYYY-MM-DD biçiminde (yerel saat) */
 export function todayKey(): string {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
+  return dateKey(new Date());
 }
 
-/** Dünün tarihi YYYY-MM-DD biçiminde */
+/** Dünün tarihi */
 export function yesterdayKey(): string {
   const d = new Date();
   d.setDate(d.getDate() - 1);
+  return dateKey(d);
+}
+
+/** Bugünden n gün sonrası */
+export function daysFromNowKey(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return dateKey(d);
+}
+
+function dateKey(d: Date): string {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${m}-${day}`;

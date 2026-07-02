@@ -23,6 +23,10 @@ export interface Question {
   answerIndex: 0 | 1 | 2 | 3;
   explanation: string;
   difficulty: Difficulty;
+  /** Yanlış cevapta gösterilen minik benzer örnek (isteğe bağlı) */
+  similar?: string;
+  /** Bu soruda en sık düşülen tuzağın açıklaması (isteğe bağlı) */
+  trap?: string;
 }
 
 export interface Topic {

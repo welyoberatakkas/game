@@ -1,7 +1,8 @@
 # 🐱 KPSS Kedili Macera
 
-Sevimli kedi maskotu **Pamuk** eşliğinde KPSS matematik çalışmak için hazırlanmış,
-tamamen tarayıcıda çalışan quiz-RPG tarzı bir eğitim oyunu. 💜
+Sevimli kedi maskotu **Pamuk** eşliğinde, sıfırdan başlayarak KPSS matematiğe
+hazırlanmak için yapılmış, tamamen tarayıcıda çalışan quiz-RPG tarzı bir
+öğrenme oyunu. 💜
 
 Sunucu yok, giriş yok, veritabanı yok — tüm ilerleme `localStorage`'da saklanır.
 
@@ -14,23 +15,44 @@ npm run build    # üretim derlemesi (dist/)
 npm run preview  # derlenen halini önizle
 ```
 
-## Özellikler
+## Nasıl çalışıyor?
 
-- 🌸 **10 KPSS matematik konusu**, her konuda 8 soru (toplam 80 soru), adım adım Türkçe açıklamalarla
-- 💗 **Can sistemi** — her quiz 5 canla başlar, yanlış cevap bir can götürür
-- ⚡ **XP, puan, seviye** — her 100 XP'de seviye atlanır
-- 🔥 **Kombo** — üst üste doğrularda bonus XP
-- ☀️ **Günlük görev** — her gün 10 karışık soru, bitirene bonus XP ve seri (streak)
-- 📖 **Yanlış defteri** — yanlış yapılan sorular kaydedilir, tekrar çözülünce defterden düşer
-- 📈 **İlerleme ekranı** — konu bazlı başarı, doğruluk, en iyi kombo ve sıfırlama butonu
-- 🐾 **Pamuk** her ekranda: selamlar, kutlar, teselli eder, ders anlatır
+- 💜 **Tanışma**: İsim sorar, matematikle arasını öğrenir ve küçük bir sürpriz
+  mesajla başlar. Mesajları `src/data/loveNotes.ts` içinden kendine göre düzenle!
+- 🌱 **Önce öğren, sonra çöz**: Her konuda mini ders (sade anlatım, kurallar,
+  çözümlü örnekler, sık hatalar) → ardından sorular.
+- 🗺️ **Öğrenme yolu**: 7 "Sıfırdan Başla" konusu + 10 KPSS konusu sırayla
+  kilit açarak ilerler.
+- 🎚️ **Uyarlanabilir zorluk**: Sorular kolay başlar; 3 doğru üst üste →
+  zorlaşır, yanlışta → kolaylaşır.
+- 💗 **Cezasız can sistemi**: Canlar biterse Pamuk yeniler; öğrenme asla
+  cezalandırılmaz.
+- 🔁 **Aralıklı tekrar**: Yanlışlar tekrar kutusuna düşer; 1 → 2 → 4 gün
+  aralıklarla geri gelir, üç kez doğru bilinince "öğrenildi" sayılır.
+- 📌 **Zayıf konu önerisi**: Çok yanlış yapılan konular ana sayfada
+  "bugün şunu tekrar edelim" olarak önerilir.
+- ☀️ **Günlük görev**: Her gün 10 karışık soru, bonus XP ve seri (streak).
+- ⭐ XP, puan, seviye (her 100 XP), kombo, yıldızlar ve ilerleme ekranı.
 
-## Soru eklemek
+## İçerik
 
-Tüm sorular `src/data/questions.ts` dosyasında düz bir dizi olarak durur.
-Dosyanın başındaki şablonu kopyalayıp ilgili konunun `questions` dizisine
-yenilerini ekleyebilirsin. Pamuk'un mesajları da `src/data/catMessages.ts`
-içinde — oraya da yeni mesajlar ekleyebilirsin.
+- 17 konu × mini ders (anlatım + kurallar + 3 çözümlü örnek + sık hatalar)
+- 265 soru; her soruda 4 şık, kolay/orta/zor etiketi, adım adım Türkçe açıklama,
+  çoğunda "benzer örnek" ve "sık düşülen tuzak" notu
+
+## İçerik eklemek / düzenlemek
+
+| Ne | Nerede |
+| --- | --- |
+| Sıfırdan Başla soruları | `src/data/zeroTopics.ts` |
+| KPSS ana soruları | `src/data/questions.ts` |
+| KPSS ek soruları | `src/data/kpssExtra.ts` |
+| Dersler | `src/data/lessons.ts` |
+| Pamuk'un mesajları | `src/data/catMessages.ts` |
+| 💌 Ona özel mesajlar | `src/data/loveNotes.ts` |
+
+Soru şablonu `src/data/questions.ts` dosyasının başındadır — kopyala,
+doldur, ilgili diziye ekle, bitti!
 
 ## Teknik
 
