@@ -10,7 +10,7 @@
  */
 
 /** İmza — mesajların altında görünür */
-export const SIGNATURE = "— Seni çok seven biri 💜";
+export const SIGNATURE = "— Seni çok seven kocan 💜";
 
 /** Oyuna ilk girişteki özel ekran (satır satır gösterilir) */
 export const INTRO_LOVE: string[] = [
